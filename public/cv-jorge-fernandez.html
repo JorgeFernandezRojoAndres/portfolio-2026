@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Jorge Andre Fernandez Rojo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            padding: 40px;
+        }
+
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #6366f1;
+            margin-bottom: 30px;
+        }
+
+        .header-left h1 {
+            font-size: 2.2rem;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .header-left .role {
+            font-size: 1.15rem;
+            color: #6366f1;
+            font-weight: 500;
+        }
+
+        .header-right {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .header-right p {
+            margin-bottom: 5px;
+        }
+
+        .header-right a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        .header-right a:hover {
+            text-decoration: underline;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: #6366f1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        /* Summary */
+        .summary {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .skill-category h4 {
+            color: #1a1a1a;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 3px solid #6366f1;
+        }
+
+        .experience-item h4 {
+            color: #1a1a1a;
+            font-size: 1.05rem;
+            margin-bottom: 3px;
+        }
+
+        .experience-item .company {
+            color: #6366f1;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .experience-item .date {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-item li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 5px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .experience-item li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #6366f1;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .project-item {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .project-item h4 {
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .project-item p {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .project-tech span {
+            background: #6366f1;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border-left: 4px solid #6366f1;
+        }
+
+        .education-item h4 {
+            color: #1a1a1a;
+            margin-bottom: 3px;
+        }
+
+        .education-item .school {
+            color: #6366f1;
+            font-weight: 500;
+        }
+
+        .education-item .date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .education-item .status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 12px;
+            background: #22c55e;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .cv-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .cv-footer a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                padding: 20px;
+            }
+            
+            .header {
+                border-bottom-color: #333;
+            }
+            
+            .section-title {
+                color: #333;
+                border-bottom-color: #ccc;
+            }
+            
+            .skill-tag {
+                background: #eee;
+            }
+            
+            .project-tech span {
+                background: #333;
+            }
+            
+            .education-item .status {
+                background: #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Jorge Andre Fernandez Rojo</h1>
+                <div class="role">Desarrollador de Software</div>
+            </div>
+            <div class="header-right">
+                <p>📧 jf_wolf_887@hotmail.com</p>
+                <p>📍 San Luis, Argentina</p>
+                <p>💼 <a href="https://github.com/JorgeFernandezRojoAndres" target="_blank">GitHub</a></p>
+                <p>🔗 <a href="https://www.linkedin.com/feed/" target="_blank">LinkedIn</a></p>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+            <h2 class="section-title">Perfil Profesional</h2>
+            <p class="summary">
+                Estudiante de Desarrollo de Software en la ULP (Universidad de La Punta), a 4 materias de recibirse. 
+                Desarrollador con experiencia en web, móvil e inteligencia artificial. Apasionado por crear soluciones 
+                tecnológicas innovadoras. Con más de 70 proyectos realizados, domino múltiples lenguajes y frameworks modernos.
+            </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="section">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Lenguajes de Programación</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C#</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Frontend</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">HTML5/CSS3</span>
+                        <span class="skill-tag">GSAP</span>
+                        <span class="skill-tag">Three.js</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Backend & Mobile</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Android</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Herramientas</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git/GitHub</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Android Studio</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Bases de Datos</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>IA & Automatización</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Video Processing</span>
+                        <span class="skill-tag">Automation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proyectos Destacados -->
+        <div class="section">
+            <h2 class="section-title">Proyectos Destacados</h2>
+            
+            <div class="experience-item">
+                <h4>BarberFlow - Plataforma Web + Móvil</h4>
+                <div class="company">Proyecto Personal • TypeScript</div>
+                <div class="date">2024 - Presente</div>
+                <ul>
+                    <li>Dashboard completo para barberías con gestión de citas en tiempo real</li>
+                    <li>Sistema de clientes, historial de cortes y panel de administración</li>
+                    <li>Aplicación móvil complementaria para clientes</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h4>AI Video Shorts - Automatización con IA</h4>
+                <div class="company">Proyecto Personal • Python</div>
+                <div class="date">2024</div>
+                <ul>
+                    <li>Herramienta que recorta videos largos en clips virales automáticamente</li>
+                    <li>Usa IA para detectar los mejores momentos del video</li>
+                    <li>Sube directamente a TikTok, Instagram Reels y YouTube Shorts</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h4>Telenovela Stream Platform</h4>
+                <div class="company">Proyecto Personal • TypeScript</div>
+                <div class="date">2024</div>
+                <ul>
+                    <li>Plataforma de streaming completa con sistema de reproducción</li>
+                    <li>Catálogo de contenido y gestión de usuarios</li>
+                    <li>Arquitectura moderna y escalable</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h4>SmartConnect AI</h4>
+                <div class="company">Proyecto Personal • Python</div>
+                <div class="date">2024</div>
+                <ul>
+                    <li>Plataforma de IA para conectar usuarios con servicios relevantes</li>
+                    <li>Sistema de recomendaciones con machine learning</li>
+                    <li>API REST para integración con otras aplicaciones</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Más Proyectos -->
+        <div class="section">
+            <h2 class="section-title">Otros Proyectos</h2>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <h4>DofusDB Recipe Search</h4>
+                    <p>Buscador de recetas para el juego Dofus con cálculo de costos y ganancia</p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <h4>Gestión Gimnasio</h4>
+                    <p>Sistema completo para gimnasios con control de membresías y rutinas</p>
+                    <div class="project-tech">
+                        <span>Java</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <h4>BotMini (Minecraft)</h4>
+                    <p>Bot autónomo para Minecraft con automatización de tareas</p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>Node.js</span>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <h4>InmobiliariaApp</h4>
+                    <p>Aplicación de gestión inmobiliaria para administrar propiedades</p>
+                    <div class="project-tech">
+                        <span>C#</span>
+                        <span>Database</span>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <h4>Tienda de Ropa</h4>
+                    <p>E-commerce completo con catálogo, carrito y pasarela de pagos</p>
+                    <div class="project-tech">
+                        <span>Java</span>
+                        <span>Web</span>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <h4>MiRotiApp</h4>
+                    <p>Aplicación móvil para gestión de pedidos de rotisería</p>
+                    <div class="project-tech">
+                        <span>Java</span>
+                        <span>Android</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educación -->
+        <div class="section">
+            <h2 class="section-title">Educación</h2>
+            <div class="education-item">
+                <h4>Tecnicatura en Desarrollo de Software</h4>
+                <div class="school">ULP - Universidad de La Punta</div>
+                <div class="date">2022 - Presente</div>
+                <span class="status">🎓 4 materias restantes para recibirse</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="cv-footer">
+            <p>CV generado desde mi Portfolio Web • <a href="https://github.com/JorgeFernandezRojoAndres" target="_blank">github.com/JorgeFernandezRojoAndres</a></p>
+        </div>
+    </div>
+</body>
+</html>
